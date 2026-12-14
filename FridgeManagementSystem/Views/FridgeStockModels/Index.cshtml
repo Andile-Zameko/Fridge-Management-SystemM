@@ -1,0 +1,71 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.FridgeStockModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Fridge Stock List</h1>
+
+<p>
+    <a asp-action="Create">Add New Fridge Stock</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FridgeCondition)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QtyOnHand)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FridgeAvailability)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedById)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModifiedById)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModifiedOn)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FridgeCondition)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QtyOnHand)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FridgeAvailability)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedById)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedOn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedById)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedOn)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.FridgeStockId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.FridgeStockId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.FridgeStockId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
