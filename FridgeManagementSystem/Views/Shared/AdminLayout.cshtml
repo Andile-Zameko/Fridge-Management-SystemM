@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+  @*   <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" /> *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="~/css/FaultDashboard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        .username {
+            text-align: right;
+            width: 85%;
+        }
+
+            .username .bold-username {
+                font-weight: bold;
+                margin-left: 5px;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <ul>
+                <li>
+                    <a asp-controller="Admin" asp-action="Admin"  class="logo">
+                        <img src="~/imges/LOGO.png" class="logo-img" alt="Logo" />
+                        <span class="">Fantastic Four</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin" asp-action="AdminDashboard">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-item">Dashbaord</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin" asp-action="CreateUser" >
+                        <i class="fas fa-bell"></i>
+                        <span class="nav-item">Add User</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin" asp-action="CreateFridge">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-item">Add Fridge</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin" asp-action="AddSupplier" >
+                        <i class="fas fa-body-text"></i>
+                        <span class="nav-item">Add Supplier</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="nav-item">Help</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Account" asp-action="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-item">Log out</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+       @*  <!-- Main Section -->
+        @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+        @{
+            var email = HttpContext.Session.GetString("email");  // Retrieve the username from session
+        } *@
+
+        <section class="main">
+            <div class="main-top">
+                <h1>Admin Dashboard</h1>
+                <span class="username">
+                    <i class="fas fa-user"></i> Welcome,
+                  @*   <span class="bold-username">@email</span> *@  <!-- Display the username -->
+                </span>
+            </div>
+            <br />
+            @RenderBody()
+        </section>
+            </div>
+            <br />
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

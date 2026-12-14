@@ -1,0 +1,164 @@
+﻿ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FANTASTIC FOUR</title>
+    <link rel="stylesheet" href="~/css/yeti.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="~/css/landingstyle.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #007BFF;
+            color: white;
+            border-top: 4px solid #0056b3;
+            margin-top: 40px;
+            padding-top: 20px;
+            width:50% 20px;
+        }
+
+        .nav__logo a {
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav__links {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+        }
+
+            .nav__links li {
+                margin-right: 15px;
+            }
+
+                .nav__links li a {
+                    color: white;
+                    font-size: 18px;
+                    text-decoration: none;
+                    transition: color 0.3s;
+                }
+
+                    .nav__links li a:hover {
+                        color: #FFC107;
+                    }
+
+        .btn {
+            background-color: #FFC107;
+            color: #000;
+            border: 20px;
+           /*  border-radius: 20px; */
+            padding: 8px 16px;
+            transition: background-color 0.3s;
+        }
+
+            .btn:hover {
+                background-color: #FFD54F;
+            }
+
+        /* Footer */
+        footer {
+            background-color: #007BFF;
+            color: white;
+            border-top: 4px solid #0056b3;
+            margin-top: 40px;
+            padding-top: 20px;
+        }
+
+            footer a {
+                color: white;
+                text-decoration: none;
+                margin: 0 15px;
+                font-size: 20px;
+                transition: color 0.3s;
+            }
+
+                footer a:hover {
+                    color: #FFD54F;
+                }
+
+        /* Media Queries for Mobile Responsiveness */
+
+        }</style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="container d-flex justify-content-between align-items-center">
+                <!-- Inside the navigation bar, add the logo image -->
+                <div class="nav__logo">
+                    <img src="~/imges/logo.png" alt="FantasticFour Logo" style="height: 40px; margin-right: 10px;" />
+                    <a asp-controller="Home" asp-action="Index">FantasticFour</a>
+                </div>
+
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav nav__links">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index" >Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="AboutUs" >About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Contact" >Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="d-flex">
+                    <a class="btn mx-2" href="~/Account/login">Login</a>
+                   @*  <button class="btn mx-2" onclick="redirectToAddCustomer()">Request Fridge</button> *@
+                    <a class="btn mx-2" href="~/Admin/AddCustomer">Request Fridge</a>
+                    @* <button class="btn mx-2" onclick="redirectToLogin()">Login</button> *@
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Body Content -->
+        <main role="main" class="py-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="text-center py-4">
+        <div class="container">
+            <div class="mb-3">
+                <a href="#" class="mx-2"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div>&copy; 2024 - Fantastic Four - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+<!-- JavaScript for Redirection -->
+<script>
+    function redirectToAddCustomer() {
+        window.location.href = "/Admin/AddCustomer";
+    }
+
+    function redirectToLogin() {
+        window.location.href = "/Account/Login";
+    }
+</script>
+
+ 
