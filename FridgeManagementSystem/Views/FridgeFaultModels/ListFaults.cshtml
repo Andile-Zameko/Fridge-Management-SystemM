@@ -1,0 +1,81 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.FridgeFaultModel>
+
+@{
+    ViewData["Title"] = "List Faults";
+ //  Layout = "~/Views/Shared/FaultLayout.cshtml";
+   
+}
+
+<h1>Fridge Faults List</h1>
+
+<!-- Search Bar Styling -->
+<style>
+    .search-bar input[type="text"] {
+        width: 40%;
+        padding: 10px;
+        margin-right: 10px;
+        border: 2px solid #007bff;
+        border-radius: 5px;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .search-bar button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+</style>
+
+<!-- Search Bar Section -->
+<div class="search-bar mb-3">
+    <input type="text" id="searchInput" placeholder="Search..." />
+    <button id="searchButton">Search</button>
+</div>
+
+<!-- Back Button -->
+<p>
+  @*   <a asp-action="FaultTechnitianDashboard" class="btn btn-secondary">Back</a> *@
+</p>
+
+<!-- Fridge Faults Table -->
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Reporter</th>
+            <th>Fridge Number</th>
+            <th>Fault Description</th>
+            <th>Fault Status</th>
+            <th>Address</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Reporter</td>
+                <td>@item.FridgeOb.FridgeNo</td>
+                <td>@item.FaultDescription</td>
+                <td>@item.FaultStatus</td>
+                <td>@item.Address</td>
+                <td>@item.Date.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.FridgeFaultId" class="btn btn-sm btn-primary">Update Status</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div>
+    <a asp-action="FaultTechnitianDashboard" asp-controller="FridgeFaultModels" class="btn btn-sm btn-primary">Back</a>
+</div

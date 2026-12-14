@@ -1,0 +1,52 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.FridgeFaultModel>
+
+@{
+    ViewData["Title"] = "Fridge Faults";
+}
+
+<h1>Fridge Faults List</h1>
+
+<p>
+    <a asp-action="AddFault" class="btn btn-primary">Add New Fridge Fault</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Reporter</th>
+            <th>Fridge Number</th>
+            <th>Fault Description</th>
+            <th>Fault Status</th>
+            <th>Address</th>
+            <th>Date</th>
+            <th>Actions</th> <!-- For Edit, Details, Delete actions -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Reporter</td>
+                <td>@item.FridgeOb.FridgeNo</td> <!-- FridgeNo from the fridge -->
+                <td>@item.FaultDescription</td>
+                <td>@item.FaultStatus</td>
+                <td>@item.Address</td>
+                <td>@item.Date</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.FridgeFaultId" class="btn btn-sm btn-primary">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.FridgeFaultId" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.FridgeFaultId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+        
+
+
+
+
+
+ 

@@ -1,0 +1,66 @@
+﻿@model FridgeManagementSystem.Models.FridgeFaultModel 
+
+@{
+    ViewData["Title"] = "Add Fault";
+}
+
+<h2>Report Fault</h2>
+
+<form asp-action="AddFault" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <!-- Reporter -->
+    <div class="form-group">
+        <label asp-for="Reporter" class="control-label"></label>
+        <input asp-for="Reporter" class="form-control" />
+        <span asp-validation-for="Reporter" class="text-danger"></span>
+    </div>
+
+    <!-- Fridge Dropdown -->
+    <div class="form-group">
+        <label asp-for="Fridge" class="control-label"></label>
+        <select asp-for="Fridge" class="form-control" asp-items="ViewBag.Fridges">
+            <option value="">-- Select a Fridge --</option>
+        </select>
+        <span asp-validation-for="Fridge" class="text-danger"></span>
+    </div>
+
+    <!-- Fault Description -->
+    <div class="form-group">
+        <label asp-for="FaultDescription" class="control-label"></label>
+        <input asp-for="FaultDescription" class="form-control" />
+        <span asp-validation-for="FaultDescription" class="text-danger"></span>
+    </div>
+
+    <!-- Fault Status -->
+    <div class="form-group">
+        <label asp-for="FaultStatus" class="control-label"></label>
+        <select asp-for="FaultStatus" class="form-control" asp-items="Html.GetEnumSelectList<FridgeManagementSystem.Models.FaultStatus>()"></select>
+        <span asp-validation-for="FaultStatus" class="text-danger"></span>
+    </div>
+
+    <!-- Address -->
+    <div class="form-group">
+        <label asp-for="Address" class="control-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <!-- Date -->
+    <div class="form-group">
+        <label asp-for="Date" class="control-label"></label>
+        <input asp-for="Date" class="form-control" type="date" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        <input type="submit" value="Create Fault" class="btn btn-primary" />
+    </div>
+</form>
+
+
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

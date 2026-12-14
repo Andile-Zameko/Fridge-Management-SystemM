@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "FaultTechnitianDashboard";
+    Layout = "~/Views/Shared/FaultLayout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard | By Code Info</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="~/css/FaultDashboard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+    <style>
+        .main-skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .widget {
+            width: calc(30% - 20px);
+            margin: 10px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+            .widget:hover {
+                transform: translateY(-5px);
+            }
+
+            .widget i {
+                font-size: 50px;
+                margin-bottom: 20px;
+            }
+
+            .widget h3 {
+                font-size: 24px;
+                margin: 20px 0;
+            }
+
+            .widget p {
+                font-size: 16px;
+                color: #777;
+            }
+
+            .widget button {
+                background-color: #FFD54F;
+                color: #fff;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 18px;
+                margin-top: 20px;
+            }
+
+        .search-bar input[type="text"] {
+            width: 40%;
+            padding: 10px;
+            margin-right: 10px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+            .search-bar button:hover {
+                background-color: #FFD54F;
+            }
+
+        .widget button:hover {
+            background-color: #FFD54F;
+        }
+        .i{
+            background-color: #FFD54F;
+        }
+
+        .calendar-icon {
+            background-color: #0094ff;
+            color: white; /* Optional: To ensure the icon color contrasts with the background */
+            padding: 10px; /* Adds padding to make the background color visible */
+            border-radius: 50%; 
+        }
+        /* Image logo styling */
+        .logo-img {
+            width: 150px;
+            height: auto;
+            display: block;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Add the logo image here -->
+
+
+    <div class="main-skills">
+        <div class="widget">
+            <i class="fas fa-bell"></i>
+            <h3>Notifications</h3>
+            <p>Technician Views and Processes Faults</p>
+            @* <button onclick="window.location.href='/FridgeFaultModels/ListFaults'">Get Started</button> *@
+            <a class="btn mx-2" href="~/FridgeFaultModels/ListFaults">Get Started</a>
+        </div>
+        <div class="widget">
+            <i class="fas fa-calendar"></i>
+            <h3>Appointments</h3>
+            <p>Schedule Appointments For Reported Faults</p>
+          @*   <button onclick="window.location.href='/Appointment/AddAppointment'">Get Started</button> *@
+            <a class="btn mx-2" href="~/Appointment/AddAppointment">Get Started</a>
+        </div>
+        <div class="widget">
+            <i class="fas fa-info-circle"></i>
+            <h3>Report</h3>
+            <p>Updates Status Of The Reported Fridge</p>
+            @* <button onclick="window.location.href='~/Report/FaultReport'">Get Started</button> *@
+            <a class="btn mx-2" href="~/Report/FaultReport">Get Started</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("searchButton").addEventListener("click", function () {
+            search();
+        });
+
+        document.getElementById("searchInput").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                search();
+            }
+        });
+
+        function search() {
+            var searchInput = document.getElementById("searchInput").value;
+            alert("Searching for: " + searchInput);
+        }
+    </script>
+</body>
+</html>
