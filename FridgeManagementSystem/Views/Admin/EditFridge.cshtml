@@ -1,0 +1,38 @@
+﻿@model FridgeManagementSystem.Models.Fridge
+
+@{
+    ViewData["Title"] = "Edit Fridge";
+   // Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditFridge" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="FridgeName" class="control-label"></label>
+                <input asp-for="FridgeName" class="form-control" />
+                <span asp-validation-for="FridgeName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FridgeNo" class="control-label"></label>
+                <input asp-for="FridgeNo" class="form-control" />
+                <span asp-validation-for="FridgeNo" class="text-danger"></span>
+            </div>
+            <br />
+            <!-- Submit button to trigger form submission -->
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

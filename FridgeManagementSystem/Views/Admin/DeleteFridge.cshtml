@@ -1,0 +1,36 @@
+﻿@model FridgeManagementSystem.Models.Fridge
+
+@{
+    ViewData["Title"] = "Delete Fridge";
+   // Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h1>Delete Fridge</h1>
+<div>
+
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FridgeName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FridgeName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FridgeNo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FridgeNo)
+        </dd>
+       
+
+    </dl>
+
+    <form asp-action="DeleteFridge">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="FridgeIndex">Back to List</a>
+    </form>
+</div>
+
+

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.Supplier>
+
+@{
+    ViewData["Title"] = "Supplier Index";
+ //  Layout = "~/Views/Shared/FaultLayout.cshtml";
+   
+}
+
+<h1>Add Supplier</h1>
+<!-- Fridge Faults Table -->
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>SupplierName</th>
+            <th>PhoneNo</th>
+            <th>Email</th>
+            <th>ContractType</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SupplierName</td>
+                <td>@item.PhoneNo</td>
+                <td>@item.Email</td>
+                <td>@item.ContractType</td>
+              <td>
+                  <a asp-action="EditSupplier" asp-route-id="@item.SupplierId" class="btn btn-sm btn-primary">Edit</a> 
+                    <a asp-action="SupplierDetails" asp-route-id="@item.SupplierId" class="btn btn-sm btn-primary">Details</a> 
+                    <a asp-action="DeleteSupplier" asp-route-id="@item.SupplierId" class="btn btn-sm btn-primary">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div>
+    <a asp-action="AdminDashboard" asp-controller="Admin" class="btn btn-sm btn-primary">Back</a>
+</div
