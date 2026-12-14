@@ -1,0 +1,39 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.FridgeRequestModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Fridge Requests List</h1>
+
+<p>
+    <a asp-action="Create">Add New Fridge Request</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>BusinessName</th>
+            <th>Request Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th> <!-- For Edit, Details, Delete actions -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Customer.BusinessName</td>
+                <td>@item.RequestDate</td> <!-- FridgeNo from the fridge -->
+                <td>@item.Reason</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
