@@ -1,0 +1,14 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.FaultReport>
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/FaultLayout.cshtml";
+}
+
+<form method="get">
+    <label>Min Price:</label>
+    <input type="number" name="minPrice" step="0.01" />
+    <label>Max Price:</label>
+    <input type="number" name="maxPrice" step="0.01" />
+    <button type="submit">Filter</button>
+</form>

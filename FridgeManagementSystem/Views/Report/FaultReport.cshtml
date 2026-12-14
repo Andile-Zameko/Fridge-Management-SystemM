@@ -1,0 +1,32 @@
+﻿@model List<FaultReport>
+@{
+    ViewData["Title"] = "FaultReport";
+    //Layout = "~/Views/Shared/FaultLayout.cshtml";
+}
+
+<h2>Fault Report</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Fault Description</th>
+            <th>Fault Status</th>
+            <th>Fridge Name</th>
+            <th>Fridge Number</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FaultDescription</td>
+                <td>@item.FaultStatus</td>
+                <td>@item.FridgeOb.FridgeName</td>
+                <td>@item.FridgeOb.FridgeNo</td>
+                <td>@item.Date</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
