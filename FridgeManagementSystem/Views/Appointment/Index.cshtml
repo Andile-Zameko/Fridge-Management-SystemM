@@ -1,0 +1,39 @@
+﻿@model IEnumerable<FridgeManagementSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Index";
+    // Layout = "~/Views/Shared/FaultLayout.cshtml";
+
+
+}
+
+<h1>Appointments</h1>
+@* <p>
+    <a asp-action="FaultDashboard" asp-route-id="FridgeFaulModels" class="btn btn-primary">Back</a>
+</p> *@
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>FridgeNumber</th>
+            <th>Address</th>
+            <th>Actions</th> <!-- For Edit, Details, Delete actions -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Date</td>
+                <td>@item.FridgeOb.FridgeNo</td>
+                <td>@item.CustomerA.CustomerAddress</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.AppointmentId" class="btn btn-sm btn-primary">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.AppointmentId" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.AppointmentId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
