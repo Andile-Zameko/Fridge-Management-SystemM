@@ -1,0 +1,86 @@
+﻿
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Loader -->
+        <div id="loader" class="loader-container" style="display: none;">
+            <div class="loader"></div>
+        </div>
+
+        <form class="login-form" asp-action="Login" method="post" id="loginForm">
+            <p class="heading">Login</p>
+
+            <div class="input-group">
+                <input required
+                       placeholder="Email"
+                       asp-for="Email"
+                       id="Email"
+                       name="Email"
+                       type="text" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="input-group">
+                <input required
+                       placeholder="Password"
+                       asp-for="Password"
+                       id="password"
+                       type="password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <!-- Show Password Checkbox -->
+            <div class="input-group checkbox-group">
+                <input type="checkbox" id="showPassword" onclick="togglePasswordVisibility()" />
+                <label for="showPassword">Show Password</label>
+            </div>
+           
+
+            <button type="submit">Login</button>
+         
+ 
+
+            <div class="bottom-text">
+                <p>
+                    @Html.ActionLink("Forgot password?", "ForgotPassword", "Account")
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById("password");
+            const showPasswordCheckbox = document.getElementById("showPassword");
+
+            if (showPasswordCheckbox.checked) {
+                passwordField.type = "text";
+            } else {
+                passwordField.type = "password";
+            }
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function () {
+            document.getElementById("loader").style.display = "flex";
+        });
+    </script>
+</body>
+
+</html>
